@@ -139,7 +139,7 @@
           projectId: "sistem-kehadiran-guru-da-d7bce",
           storageBucket: "sistem-kehadiran-guru-da-d7bce.firebasestorage.app",
           messagingSenderId: "602433543715",
-          appId: "1:602433543715:web:32b07dfa43505c26bc1b96", // FIXED: Removed typo from this line
+          appId: "1:602433543715:web:32b07dfa43505c26bc1b96",
           measurementId: "G-9ZBZL7THCC"
         };
 
@@ -188,9 +188,9 @@
             const { jsPDF } = window.jspdf;
             let allAttendanceData = [];
 
-            // Updated coordinates for SK Kg Jawa, Kongsi 10, Tawau
+            // Updated coordinates for SK Kg Jawa, based on official address
             const SCHOOL_COORDINATES = { lat: 4.28904, lon: 117.94313 };
-            const MAX_DISTANCE_KM = 0.15; // 150 meters radius
+            const MAX_DISTANCE_KM = 0.25; // Radius is 250 meters
             const attendanceCollectionPath = `kehadiran`; 
             const attendanceCollection = collection(db, attendanceCollectionPath);
 
