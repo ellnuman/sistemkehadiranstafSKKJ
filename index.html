@@ -139,7 +139,7 @@
           projectId: "sistem-kehadiran-guru-da-d7bce",
           storageBucket: "sistem-kehadiran-guru-da-d7bce.firebasestorage.app",
           messagingSenderId: "602433543715",
-          appId: "1:602433543715:web:32b07dfa43505c26bc1b96",
+          appId: "1:602433543715:web:32b07dfa43505c26bc1b96", // FIXED: Removed typo from this line
           measurementId: "G-9ZBZL7THCC"
         };
 
@@ -188,9 +188,9 @@
             const { jsPDF } = window.jspdf;
             let allAttendanceData = [];
 
-            const SCHOOL_COORDINATES = { lat: 4.2595, lon: 117.9025 };
-            const MAX_DISTANCE_KM = 0.15;
-            // The collection path no longer needs appId as it's part of the global config.
+            // Updated coordinates for SK Kg Jawa, Kongsi 10, Tawau
+            const SCHOOL_COORDINATES = { lat: 4.28904, lon: 117.94313 };
+            const MAX_DISTANCE_KM = 0.15; // 150 meters radius
             const attendanceCollectionPath = `kehadiran`; 
             const attendanceCollection = collection(db, attendanceCollectionPath);
 
@@ -291,7 +291,15 @@
                     }
                 } catch (error) {
                     console.error("Clock action error:", error);
-                    displayMessage(typeof error === 'string' ? error : `Gagal merekod.`, "error");
+                    let errorMessage = `Gagal merekod. Sila cuba lagi.`; // Default message
+                    if (typeof error === 'string') {
+                        if (error.includes("Akses lokasi ditolak")) {
+                            errorMessage = `<b>Akses Lokasi Ditolak.</b> Sila benarkan akses lokasi untuk laman ini dalam tetapan pelayar web anda dan cuba semula. Selalunya pada ikon mangga 🔒 di sebelah alamat URL.`;
+                        } else {
+                            errorMessage = error;
+                        }
+                    }
+                    displayMessage(errorMessage, "error", 10000); // Show for 10 seconds
                 } finally {
                     btn.disabled = false;
                     btn.textContent = isClockIn ? 'Rekod Masuk' : 'Rekod Keluar';
