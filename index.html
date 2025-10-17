@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Rekod Kehadiran Guru - SK Kg Jawa, Tawau</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- PDF Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen py-8">
+    <div class="w-full max-w-5xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-8">
+        
+        <!-- Header --><div class="text-center mb-8">
+            <img src="https://i.postimg.cc/sxFKR9Pf/Untitled-design.jpg" alt="Logo SK Kg Jawa" class="mx-auto h-24 mb-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Sistem Rekod Kehadiran Guru</h1>
+            <p class="text-gray-600 mt-1">SK Kampung Jawa, Tawau</p>
+        </div>
+
+        <!-- Input Form --><div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 items-end">
+            <div>
+                <label for="teacher-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Guru</label>
+                <select id="teacher-name" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="" disabled selected>-- Sila Pilih Nama --</option>
+                    <option value="Hasmiyani Emma">Hasmiyani Emma</option>
+                    <option value="Nordin bin Hadim">Nordin bin Hadim</option>
+                    <option value="Mazira binti Wahab">Mazira binti Wahab</option>
+                    <option value="Ahidah Tamin">Ahidah Tamin</option>
+                    <option value="Alfian bin Haris">Alfian bin Haris</option>
+                    <option value="Elferanah binti Numan">Elferanah binti Numan</option>
+                    <option value="Ernizah binti Shamsaadin">Ernizah binti Shamsaadin</option>
+                    <option value="Fatmawati binti Ramli">Fatmawati binti Ramli</option>
+                    <option value="Hasnah binti Sahiddin">Hasnah binti Sahiddin</option>
+                    <option value="Hasnah binti Hj. Rakib">Hasnah binti Hj. Rakib</option>
+                    <option value="Juhuria binti Bakri">Juhuria binti Bakri</option>
+                    <option value="Mohd Asrif bin Abd Samat">Mohd Asrif bin Abd Samat</option>
+                    <option value="Mohd Ali bin Abd Rahman">Mohd Ali bin Abd Rahman</option>
+                    <option value="Nazaratul Atikah binti Taslim Galli">Nazaratul Atikah binti Taslim Galli</option>
+                    <option value="Nor Ardhillah binti Najar">Nor Ardhillah binti Najar</option>
+                    <option value="Nordianshah bin Ami">Nordianshah bin Ami</option>
+                    <option value="Nurhati binti Ambotang">Nurhati binti Ambotang</option>
+                    <option value="Rafidah binti Abd Rahman">Rafidah binti Abd Rahman</option>
+                    <option value="Hjh Ratna binti Saliman">Hjh Ratna binti Saliman</option>
+                    <option value="Rusli bin Hasani">Rusli bin Hasani</option>
+                    <option value="Sianti binti Rahim">Sianti binti Rahim</option>
+                    <option value="Siew Chen@ Michelle Bibi">Siew Chen@ Michelle Bibi</option>
+                    <option value="Siti Noridah binti Kasran">Siti Noridah binti Kasran</option>
+                    <option value="Sudirman bin Yappa">Sudirman bin Yappa</option>
+                    <option value="Sulaiman bin Sabaktullah">Sulaiman bin Sabaktullah</option>
+                    <option value="Hjh Suriana binti Rauipong">Hjh Suriana binti Rauipong</option>
+                    <option value="Syamsul Bahri bin Sabaruddin">Syamsul Bahri bin Sabaruddin</option>
+                    <option value="Syed Abd Rahman bin Muhammad">Syed Abd Rahman bin Muhammad</option>
+                    <option value="Wan Nur Rohani binti Wan Idris">Wan Nur Rohani binti Wan Idris</option>
+                </select>
+            </div>
+            <div>
+                <label for="record-date" class="block text-sm font-medium text-gray-700 mb-1">Tarikh</label>
+                <input type="date" id="record-date" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+            </div>
+        </div>
+        
+        <!-- Action Buttons --><div class="flex items-center justify-center space-x-4 mb-8">
+            <button id="clock-in-btn" class="w-full md:w-auto flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 shadow-md">
+                Rekod Masuk
+            </button>
+            <button id="clock-out-btn" class="w-full md:w-auto flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 shadow-md">
+                Rekod Keluar
+            </button>
+        </div>
+
+        <!-- Custom Message Box --><div id="message-box" class="hidden text-center p-3 mb-6 rounded-lg text-white font-medium"></div>
+        
+        <!-- PDF Report Generation -->
+        <div class="border-t border-gray-200 pt-6 mt-8">
+            <h2 class="text-xl font-bold text-gray-800 text-center mb-6">Jana Laporan Kehadiran (PDF)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Weekly Report -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <label for="week-picker" class="block text-sm font-medium text-gray-700 mb-2">Pilih Minggu</label>
+                    <div class="flex items-center gap-2">
+                        <input type="week" id="week-picker" class="w-full p-2 border border-gray-300 rounded-lg">
+                        <button id="generate-weekly-pdf" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg whitespace-nowrap">Jana PDF</button>
+                    </div>
+                </div>
+                <!-- Monthly Report -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <label for="month-picker" class="block text-sm font-medium text-gray-700 mb-2">Pilih Bulan</label>
+                    <div class="flex items-center gap-2">
+                        <input type="month" id="month-picker" class="w-full p-2 border border-gray-300 rounded-lg">
+                        <button id="generate-monthly-pdf" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-4 rounded-lg whitespace-nowrap">Jana PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance Table -->
+        <div class="overflow-x-auto mt-8">
+            <h2 class="text-xl font-bold text-gray-800 text-center mb-4">Rekod Terkini</h2>
+            <table class="w-full text-sm text-left text-gray-700">
+                <thead class="text-xs text-gray-800 uppercase bg-gray-200">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 rounded-l-lg">Nama Guru</th>
+                        <th scope="col" class="px-6 py-3">Tarikh</th>
+                        <th scope="col" class="px-6 py-3">Masa Masuk</th>
+                        <th scope="col" class="px-6 py-3">Masa Keluar</th>
+                        <th scope="col" class="px-6 py-3 rounded-r-lg">Lokasi Sah</th>
+                    </tr>
+                </thead>
+                <tbody id="attendance-table-body">
+                   <tr><td colspan="5" class="text-center p-6 text-gray-500">Memuatkan data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module">
+        // --- Firebase SDK Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, updateDoc, doc, onSnapshot, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- Firebase Configuration and Initialization ---
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-attendance-app';
+        
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        setLogLevel('debug');
+        
+        const messageBox = document.getElementById('message-box');
+        const displayMessage = (text, type = 'success') => {
+            messageBox.textContent = text;
+            messageBox.className = `p-3 mb-6 rounded-lg text-white font-medium text-center ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            messageBox.classList.remove('hidden');
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 5000);
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                console.log("User authenticated with UID:", user.uid);
+                initializeAppLogic();
+            } else {
+                console.log("No user is signed in.");
+            }
+        });
+
+        (async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined') {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("Authentication failed:", error);
+                displayMessage("Gagal menyambung ke pangkalan data.", "error");
+            }
+        })();
+
+
+        function initializeAppLogic() {
+            const { jsPDF } = window.jspdf;
+            let allAttendanceData = [];
+
+            const SCHOOL_COORDINATES = { lat: 4.2595, lon: 117.9025 };
+            const MAX_DISTANCE_KM = 0.15;
+            const attendanceCollectionPath = `artifacts/${appId}/public/data/kehadiran`;
+            const attendanceCollection = collection(db, attendanceCollectionPath);
+
+            const teacherNameSelect = document.getElementById('teacher-name');
+            const recordDateInput = document.getElementById('record-date');
+            const clockInBtn = document.getElementById('clock-in-btn');
+            const clockOutBtn = document.getElementById('clock-out-btn');
+            const tableBody = document.getElementById('attendance-table-body');
+            const weekPicker = document.getElementById('week-picker');
+            const monthPicker = document.getElementById('month-picker');
+            const generateWeeklyPdfBtn = document.getElementById('generate-weekly-pdf');
+            const generateMonthlyPdfBtn = document.getElementById('generate-monthly-pdf');
+            
+            const getDistanceInKm = (lat1, lon1, lat2, lon2) => {
+                const R = 6371;
+                const dLat = (lat2 - lat1) * Math.PI / 180;
+                const dLon = (lon2 - lon1) * Math.PI / 180;
+                const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                return R * c;
+            };
+
+            const verifyLocation = () => new Promise((resolve, reject) => {
+                if (!navigator.geolocation) return reject("Geolocation tidak disokong.");
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const { latitude, longitude } = position.coords;
+                        const distance = getDistanceInKm(SCHOOL_COORDINATES.lat, SCHOOL_COORDINATES.lon, latitude, longitude);
+                        if (distance <= MAX_DISTANCE_KM) resolve({ latitude, longitude });
+                        else reject(`Anda berada ${Math.round(distance * 1000)}m dari sekolah. Mesti dalam lingkungan ${MAX_DISTANCE_KM * 1000}m.`);
+                    },
+                    (error) => {
+                        const messages = {
+                            [error.PERMISSION_DENIED]: "Akses lokasi ditolak.",
+                            [error.POSITION_UNAVAILABLE]: "Maklumat lokasi tidak dapat diperoleh.",
+                            [error.TIMEOUT]: "Permintaan lokasi tamat masa."
+                        };
+                        reject(messages[error.code] || "Ralat tidak dijangka berlaku.");
+                    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                );
+            });
+
+            const setDefaultDate = () => {
+                const today = new Date();
+                recordDateInput.value = today.toISOString().split('T')[0];
+
+                // Set default week
+                const year = today.getFullYear();
+                const week = Math.ceil((((today - new Date(year, 0, 1)) / 86400000) + new Date(year, 0, 1).getDay() + 1) / 7);
+                weekPicker.value = `${year}-W${String(week).padStart(2, '0')}`;
+                
+                // Set default month
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                monthPicker.value = `${year}-${month}`;
+            };
+            setDefaultDate();
+            
+            const handleClockAction = async (isClockIn) => {
+                const teacherName = teacherNameSelect.value;
+                const recordDate = recordDateInput.value;
+                if (!teacherName) return displayMessage("Sila pilih nama guru.", "error");
+
+                const btn = isClockIn ? clockInBtn : clockOutBtn;
+                btn.disabled = true;
+                btn.textContent = 'Mengesahkan Lokasi...';
+
+                try {
+                    const location = await verifyLocation();
+                    const q = query(attendanceCollection, where("nama", "==", teacherName), where("tarikh", "==", recordDate));
+                    const querySnapshot = await getDocs(q);
+
+                    if (isClockIn) {
+                        if (querySnapshot.empty) {
+                            await addDoc(attendanceCollection, {
+                                nama: teacherName, tarikh: recordDate, masaMasuk: new Date().toLocaleTimeString('en-GB'),
+                                masaKeluar: null, lokasiMasuk: location, lokasiKeluar: null
+                            });
+                            displayMessage("Rekod masuk berjaya!", "success");
+                        } else {
+                            displayMessage("Anda telah rekod masuk untuk hari ini.", "error");
+                        }
+                    } else { // Clocking out
+                        if (!querySnapshot.empty) {
+                            const docRef = doc(db, attendanceCollectionPath, querySnapshot.docs[0].id);
+                            await updateDoc(docRef, {
+                                masaKeluar: new Date().toLocaleTimeString('en-GB'), lokasiKeluar: location
+                            });
+                            displayMessage("Rekod keluar berjaya!", "success");
+                        } else {
+                            displayMessage("Tiada rekod masuk ditemui untuk hari ini.", "error");
+                        }
+                    }
+                } catch (error) {
+                    console.error("Clock action error:", error);
+                    displayMessage(typeof error === 'string' ? error : `Gagal merekod.`, "error");
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = isClockIn ? 'Rekod Masuk' : 'Rekod Keluar';
+                }
+            };
+            clockInBtn.addEventListener('click', () => handleClockAction(true));
+            clockOutBtn.addEventListener('click', () => handleClockAction(false));
+
+            const renderTable = (data) => {
+                tableBody.innerHTML = '';
+                if (data.length === 0) {
+                     tableBody.innerHTML = `<tr><td colspan="5" class="text-center p-6 text-gray-500">Tiada rekod kehadiran.</td></tr>`;
+                     return;
+                }
+                data.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.className = 'bg-white border-b hover:bg-gray-50';
+                    const locationInStatus = item.lokasiMasuk ? '✓' : '✗';
+                    const locationOutStatus = item.masaKeluar ? (item.lokasiKeluar ? '✓' : '✗') : '';
+                    row.innerHTML = `
+                        <td class="px-6 py-4 font-medium text-gray-900">${item.nama}</td>
+                        <td class="px-6 py-4">${item.tarikh}</td>
+                        <td class="px-6 py-4 text-green-600 font-semibold">${item.masaMasuk || '-'}</td>
+                        <td class="px-6 py-4 text-red-600 font-semibold">${item.masaKeluar || '-'}</td>
+                        <td class="px-6 py-4 font-bold ${item.lokasiMasuk ? 'text-green-500' : 'text-gray-400'}">${locationInStatus} <span class="${item.lokasiKeluar ? 'text-green-500' : 'text-gray-400'}">${locationOutStatus}</span></td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            };
+
+            onSnapshot(collection(db, attendanceCollectionPath), (snapshot) => {
+                allAttendanceData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                allAttendanceData.sort((a, b) => b.tarikh.localeCompare(a.tarikh) || a.nama.localeCompare(b.nama));
+                renderTable(allAttendanceData);
+            }, (error) => {
+                console.error("Error fetching updates:", error);
+                displayMessage("Gagal memuatkan data.", "error");
+            });
+
+            // --- PDF Generation Logic ---
+            const generatePdf = (title, filename, data) => {
+                if (data.length === 0) {
+                    displayMessage("Tiada data untuk dijana dalam laporan.", "error");
+                    return;
+                }
+                const doc = new jsPDF();
+                doc.setFont('helvetica', 'bold');
+                doc.text("LAPORAN KEHADIRAN GURU", 105, 15, null, null, 'center');
+                doc.setFontSize(12);
+                doc.setFont('helvetica', 'normal');
+                doc.text("SK KAMPUNG JAWA, TAWAU", 105, 22, null, null, 'center');
+                doc.setFontSize(14);
+                doc.setFont('helvetica', 'bold');
+                doc.text(title, 105, 30, null, null, 'center');
+
+                const tableColumn = ["Bil.", "Nama Guru", "Tarikh", "Masa Masuk", "Masa Keluar", "Catatan"];
+                const tableRows = [];
+                
+                data.forEach((item, index) => {
+                    const rowData = [
+                        index + 1,
+                        item.nama,
+                        item.tarikh,
+                        item.masaMasuk || '-',
+                        item.masaKeluar || '-',
+                        item.lokasiMasuk ? 'Hadir (Lokasi Sah)' : 'Tidak Hadir'
+                    ];
+                    tableRows.push(rowData);
+                });
+
+                doc.autoTable({
+                    head: [tableColumn],
+                    body: tableRows,
+                    startY: 40,
+                    theme: 'grid',
+                    headStyles: { fillColor: [22, 160, 133] }
+                });
+                
+                const pageCount = doc.internal.getNumberOfPages();
+                for(let i = 1; i <= pageCount; i++) {
+                    doc.setPage(i);
+                    doc.setFontSize(8);
+                    doc.text(`Laporan dijana pada: ${new Date().toLocaleString()}`, 14, doc.internal.pageSize.height - 10);
+                    doc.text(`Muka surat ${i} / ${pageCount}`, 195, doc.internal.pageSize.height - 10, null, null, 'right');
+                }
+
+                doc.save(filename);
+            };
+
+            generateWeeklyPdfBtn.addEventListener('click', () => {
+                const weekValue = weekPicker.value; // e.g., "2025-W42"
+                if (!weekValue) return displayMessage("Sila pilih minggu.", "error");
+
+                const [year, week] = weekValue.split('-W').map(Number);
+                const firstDayOfYear = new Date(year, 0, 1);
+                const days = 2 + (week - 1) * 7 - firstDayOfYear.getDay();
+                const startDate = new Date(year, 0, days);
+                const endDate = new Date(startDate);
+                endDate.setDate(startDate.getDate() + 6);
+                
+                const filteredData = allAttendanceData.filter(item => {
+                    const itemDate = new Date(item.tarikh);
+                    return itemDate >= startDate && itemDate <= endDate;
+                });
+                
+                const title = `Laporan Mingguan (Minggu ${week}, ${year})`;
+                const filename = `Laporan_Mingguan_${year}_W${week}.pdf`;
+                generatePdf(title, filename, filteredData);
+            });
+            
+            generateMonthlyPdfBtn.addEventListener('click', () => {
+                const monthValue = monthPicker.value; // e.g., "2025-10"
+                if (!monthValue) return displayMessage("Sila pilih bulan.", "error");
+                
+                const [year, month] = monthValue.split('-');
+                const filteredData = allAttendanceData.filter(item => item.tarikh.startsWith(monthValue));
+                
+                const monthName = new Date(year, month-1, 1).toLocaleString('ms-MY', { month: 'long' });
+                const title = `Laporan Bulanan (${monthName} ${year})`;
+                const filename = `Laporan_Bulanan_${year}_${month}.pdf`;
+                generatePdf(title, filename, filteredData);
+            });
+        }
+    </script>
+</body>
+</html>
+
