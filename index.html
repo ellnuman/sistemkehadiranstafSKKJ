@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Rekod Kehadiran Guru - SK Kg Jawa, Tawau</title>
+    <title>SISTEM REKOD KEHADIRAN GURU & STAF - SK KG JAWA TAWAU</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- PDF Generation Libraries -->
@@ -24,41 +24,45 @@
         
         <!-- Header --><div class="text-center mb-8">
             <img src="https://i.postimg.cc/sxFKR9Pf/Untitled-design.jpg" alt="Logo SK Kg Jawa" class="mx-auto h-24 mb-4">
-            <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Sistem Rekod Kehadiran Guru</h1>
-            <p class="text-gray-600 mt-1">SK Kampung Jawa, Tawau</p>
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 uppercase">Sistem Rekod Kehadiran Guru & Staf</h1>
+            <p class="text-gray-600 mt-1 uppercase">SK Kg Jawa Tawau</p>
         </div>
 
         <!-- Input Form --><div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 items-end">
             <div>
-                <label for="teacher-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Guru</label>
+                <label for="teacher-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Guru dan Staf (Untuk Kehadiran)</label>
                 <select id="teacher-name" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
                     <option value="" disabled selected>-- Sila Pilih Nama --</option>
-                    <option value="Hasmiyani Emma">Hasmiyani Emma</option>
-                    <option value="Nordin bin Hadim">Nordin bin Hadim</option>
-                    <option value="Mazira binti Wahab">Mazira binti Wahab</option>
                     <option value="Ahidah Tamin">Ahidah Tamin</option>
                     <option value="Alfian bin Haris">Alfian bin Haris</option>
+                    <option value="Amirul Sadhli bin Saming">Amirul Sadhli bin Saming</option>
+                    <option value="Azlinah binti Kassim">Azlinah binti Kassim</option>
                     <option value="Elferanah binti Numan">Elferanah binti Numan</option>
                     <option value="Ernizah binti Shamsaadin">Ernizah binti Shamsaadin</option>
                     <option value="Fatmawati binti Ramli">Fatmawati binti Ramli</option>
-                    <option value="Hasnah binti Sahiddin">Hasnah binti Sahiddin</option>
+                    <option value="Hasmiyani Emma">Hasmiyani Emma</option>
                     <option value="Hasnah binti Hj. Rakib">Hasnah binti Hj. Rakib</option>
+                    <option value="Hasnah binti Sahiddin">Hasnah binti Sahiddin</option>
+                    <option value="Hjh Ratna binti Saliman">Hjh Ratna binti Saliman</option>
+                    <option value="Hjh Suriana binti Rauipong">Hjh Suriana binti Rauipong</option>
+                    <option value="Jubaidah Batjo">Jubaidah Batjo</option>
                     <option value="Juhuria binti Bakri">Juhuria binti Bakri</option>
-                    <option value="Mohd Asrif bin Abd Samat">Mohd Asrif bin Abd Samat</option>
+                    <option value="Mazira binti Wahab">Mazira binti Wahab</option>
                     <option value="Mohd Ali bin Abd Rahman">Mohd Ali bin Abd Rahman</option>
+                    <option value="Mohd Asrif bin Abd Samat">Mohd Asrif bin Abd Samat</option>
                     <option value="Nazaratul Atikah binti Taslim Galli">Nazaratul Atikah binti Taslim Galli</option>
                     <option value="Nor Ardhillah binti Najar">Nor Ardhillah binti Najar</option>
+                    <option value="Nordin bin Hadim">Nordin bin Hadim</option>
                     <option value="Nordianshah bin Ami">Nordianshah bin Ami</option>
                     <option value="Nurhati binti Ambotang">Nurhati binti Ambotang</option>
+                    <option value="Nurul Ashikin Mase">Nurul Ashikin Mase</option>
                     <option value="Rafidah binti Abd Rahman">Rafidah binti Abd Rahman</option>
-                    <option value="Hjh Ratna binti Saliman">Hjh Ratna binti Saliman</option>
                     <option value="Rusli bin Hasani">Rusli bin Hasani</option>
                     <option value="Sianti binti Rahim">Sianti binti Rahim</option>
                     <option value="Siew Chen@ Michelle Bibi">Siew Chen@ Michelle Bibi</option>
                     <option value="Siti Noridah binti Kasran">Siti Noridah binti Kasran</option>
                     <option value="Sudirman bin Yappa">Sudirman bin Yappa</option>
                     <option value="Sulaiman bin Sabaktullah">Sulaiman bin Sabaktullah</option>
-                    <option value="Hjh Suriana binti Rauipong">Hjh Suriana binti Rauipong</option>
                     <option value="Syamsul Bahri bin Sabaruddin">Syamsul Bahri bin Sabaruddin</option>
                     <option value="Syed Abd Rahman bin Muhammad">Syed Abd Rahman bin Muhammad</option>
                     <option value="Wan Nur Rohani binti Wan Idris">Wan Nur Rohani binti Wan Idris</option>
@@ -80,6 +84,34 @@
         </div>
 
         <!-- Custom Message Box --><div id="message-box" class="hidden text-center p-3 mb-6 rounded-lg text-white font-medium"></div>
+
+        <!-- Absence Record Form -->
+        <div class="border-t border-gray-200 pt-6 mt-8">
+            <h2 class="text-xl font-bold text-gray-800 text-center mb-6">Rekod Ketidakhadiran Guru & Staf</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end bg-gray-50 p-4 rounded-lg">
+                <div>
+                    <label for="absent-teacher-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Guru dan Staf</label>
+                    <select id="absent-teacher-name" class="w-full p-2 border border-gray-300 rounded-lg">
+                        <option value="" disabled selected>-- Pilih Nama --</option>
+                        <!-- Options will be populated by JS -->
+                    </select>
+                </div>
+                <div>
+                    <label for="absence-reason" class="block text-sm font-medium text-gray-700 mb-1">Sebab Tidak Hadir</label>
+                    <select id="absence-reason" class="w-full p-2 border border-gray-300 rounded-lg">
+                        <option value="" disabled selected>-- Pilih Sebab --</option>
+                        <option value="MC">MC</option>
+                        <option value="CRK">CRK</option>
+                        <option value="CR">CR</option>
+                        <option value="Tugasan Rasmi Luar">Tugasan Rasmi Luar</option>
+                        <option value="Cuti Bersalin">Cuti Bersalin</option>
+                        <option value="Cuti Tanpa Rekod">Cuti Tanpa Rekod</option>
+                        <option value="Cuti Tanpa Gaji">Cuti Tanpa Gaji</option>
+                    </select>
+                </div>
+                <button id="record-absence-btn" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-lg">Rekod Tidak Hadir</button>
+            </div>
+        </div>
         
         <!-- PDF Report Generation -->
         <div class="border-t border-gray-200 pt-6 mt-8">
@@ -110,9 +142,9 @@
             <table class="w-full text-sm text-left text-gray-700">
                 <thead class="text-xs text-gray-800 uppercase bg-gray-200">
                     <tr>
-                        <th scope="col" class="px-6 py-3 rounded-l-lg">Nama Guru</th>
+                        <th scope="col" class="px-6 py-3 rounded-l-lg">Nama Guru dan Staf</th>
                         <th scope="col" class="px-6 py-3">Tarikh</th>
-                        <th scope="col" class="px-6 py-3">Masa Masuk</th>
+                        <th scope="col" class="px-6 py-3">Masa Masuk / Status</th>
                         <th scope="col" class="px-6 py-3">Masa Keluar</th>
                         <th scope="col" class="px-6 py-3 rounded-r-lg">Lokasi Sah</th>
                     </tr>
@@ -132,7 +164,6 @@
         import { getFirestore, collection, addDoc, query, where, getDocs, updateDoc, doc, onSnapshot, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // --- Firebase Configuration and Initialization ---
-        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
         const firebaseConfig = {
           apiKey: "AIzaSyC_bRM_lONsLT56xyjnhs6EqQS6kEn8WBo",
           authDomain: "sistem-kehadiran-guru-da-d7bce.firebaseapp.com",
@@ -168,14 +199,12 @@
                 console.log("User authenticated with UID:", user.uid);
                 initializeAppLogic();
             } else {
-                // If no user, try to sign in anonymously. This is crucial for public access.
                 signInAnonymously(auth).catch((error) => {
                     console.error("Anonymous sign-in failed:", error);
                     if (error.code === 'auth/configuration-not-found') {
-                        // Display a persistent and more helpful error message with a direct link
                         const authUrl = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/providers`;
                         const errorMessage = `<b>TINDAKAN DIPERLUKAN:</b> Log masuk gagal. Sila pergi ke <a href="${authUrl}" target="_blank" class="underline">Tetapan Pengesahan Firebase</a> anda dan aktifkan 'Anonymous'. Kemudian, muat semula halaman ini.`;
-                        displayMessage(errorMessage, "error", 0); // duration 0 makes it persistent
+                        displayMessage(errorMessage, "error", 0);
                     } else {
                         displayMessage("Gagal menyambung ke pangkalan data.", "error");
                     }
@@ -188,9 +217,8 @@
             const { jsPDF } = window.jspdf;
             let allAttendanceData = [];
 
-            // Updated coordinates for SK Kg Jawa, based on official address
             const SCHOOL_COORDINATES = { lat: 4.28904, lon: 117.94313 };
-            const MAX_DISTANCE_KM = 0.25; // Radius is 250 meters
+            const MAX_DISTANCE_KM = 0.25;
             const attendanceCollectionPath = `kehadiran`; 
             const attendanceCollection = collection(db, attendanceCollectionPath);
 
@@ -203,7 +231,24 @@
             const monthPicker = document.getElementById('month-picker');
             const generateWeeklyPdfBtn = document.getElementById('generate-weekly-pdf');
             const generateMonthlyPdfBtn = document.getElementById('generate-monthly-pdf');
+            const absentTeacherSelect = document.getElementById('absent-teacher-name');
+            const absenceReasonSelect = document.getElementById('absence-reason');
+            const recordAbsenceBtn = document.getElementById('record-absence-btn');
             
+            // Populate teacher names in both dropdowns
+            const populateTeacherDropdowns = () => {
+                const options = Array.from(teacherNameSelect.options);
+                absentTeacherSelect.innerHTML = ''; // Clear existing
+                options.forEach(option => {
+                    if (option.value) { // Exclude the disabled placeholder
+                        absentTeacherSelect.add(option.cloneNode(true));
+                    }
+                });
+                 absentTeacherSelect.insertAdjacentHTML('afterbegin', '<option value="" disabled selected>-- Pilih Nama --</option>');
+                 absentTeacherSelect.value = '';
+            };
+            populateTeacherDropdowns();
+
             const getDistanceInKm = (lat1, lon1, lat2, lon2) => {
                 const R = 6371;
                 const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -238,8 +283,6 @@
             const setDefaultDate = () => {
                 const today = new Date();
                 recordDateInput.value = today.toISOString().split('T')[0];
-
-                // Set default week
                 const year = today.getFullYear();
                 const start = new Date(year, 0, 1);
                 const diff = (today - start) + ((start.getTimezoneOffset() - today.getTimezoneOffset()) * 60 * 1000);
@@ -247,8 +290,6 @@
                 const day = Math.floor(diff / oneDay);
                 const week = Math.ceil((day + start.getDay() + 1) / 7);
                 weekPicker.value = `${year}-W${String(week).padStart(2, '0')}`;
-                
-                // Set default month
                 const month = String(today.getMonth() + 1).padStart(2, '0');
                 monthPicker.value = `${year}-${month}`;
             };
@@ -257,7 +298,7 @@
             const handleClockAction = async (isClockIn) => {
                 const teacherName = teacherNameSelect.value;
                 const recordDate = recordDateInput.value;
-                if (!teacherName) return displayMessage("Sila pilih nama guru.", "error");
+                if (!teacherName) return displayMessage("Sila pilih nama.", "error");
 
                 const btn = isClockIn ? clockInBtn : clockOutBtn;
                 btn.disabled = true;
@@ -272,11 +313,11 @@
                         if (querySnapshot.empty) {
                             await addDoc(attendanceCollection, {
                                 nama: teacherName, tarikh: recordDate, masaMasuk: new Date().toLocaleTimeString('en-GB'),
-                                masaKeluar: null, lokasiMasuk: location, lokasiKeluar: null
+                                masaKeluar: null, lokasiMasuk: location, lokasiKeluar: null, catatan: null
                             });
                             displayMessage("Rekod masuk berjaya!", "success");
                         } else {
-                            displayMessage("Anda telah rekod masuk untuk hari ini.", "error");
+                            displayMessage("Rekod untuk individu ini telah wujud pada tarikh ini.", "error");
                         }
                     } else { // Clocking out
                         if (!querySnapshot.empty) {
@@ -291,20 +332,60 @@
                     }
                 } catch (error) {
                     console.error("Clock action error:", error);
-                    let errorMessage = `Gagal merekod. Sila cuba lagi.`; // Default message
+                    let errorMessage = `Gagal merekod. Sila cuba lagi.`; 
                     if (typeof error === 'string') {
                         if (error.includes("Akses lokasi ditolak")) {
-                            errorMessage = `<b>Akses Lokasi Ditolak.</b> Sila benarkan akses lokasi untuk laman ini dalam tetapan pelayar web anda dan cuba semula. Selalunya pada ikon mangga 🔒 di sebelah alamat URL.`;
+                            errorMessage = `<b>Akses Lokasi Ditolak.</b> Sila benarkan akses lokasi dalam tetapan pelayar web anda (biasanya ikon 🔒 di sebelah alamat URL) dan cuba semula.`;
                         } else {
                             errorMessage = error;
                         }
                     }
-                    displayMessage(errorMessage, "error", 10000); // Show for 10 seconds
+                    displayMessage(errorMessage, "error", 10000);
                 } finally {
                     btn.disabled = false;
                     btn.textContent = isClockIn ? 'Rekod Masuk' : 'Rekod Keluar';
                 }
             };
+
+            recordAbsenceBtn.addEventListener('click', async () => {
+                const teacherName = absentTeacherSelect.value;
+                const reason = absenceReasonSelect.value;
+                const recordDate = recordDateInput.value; // Use the main date picker
+
+                if (!teacherName || !reason) {
+                    return displayMessage("Sila pilih nama dan sebab tidak hadir.", "error");
+                }
+
+                recordAbsenceBtn.disabled = true;
+                recordAbsenceBtn.textContent = 'Menyimpan...';
+
+                try {
+                    const q = query(attendanceCollection, where("nama", "==", teacherName), where("tarikh", "==", recordDate));
+                    const querySnapshot = await getDocs(q);
+
+                    if (querySnapshot.empty) {
+                        await addDoc(attendanceCollection, {
+                            nama: teacherName,
+                            tarikh: recordDate,
+                            masaMasuk: null,
+                            masaKeluar: null,
+                            lokasiMasuk: null,
+                            lokasiKeluar: null,
+                            catatan: reason 
+                        });
+                        displayMessage(`Rekod ketidakhadiran untuk ${teacherName} berjaya disimpan.`, "success");
+                    } else {
+                        displayMessage("Rekod untuk individu ini telah wujud pada tarikh ini.", "error");
+                    }
+                } catch (error) {
+                    console.error("Absence record error:", error);
+                    displayMessage("Gagal menyimpan rekod ketidakhadiran.", "error");
+                } finally {
+                    recordAbsenceBtn.disabled = false;
+                    recordAbsenceBtn.textContent = 'Rekod Tidak Hadir';
+                }
+            });
+
             clockInBtn.addEventListener('click', () => handleClockAction(true));
             clockOutBtn.addEventListener('click', () => handleClockAction(false));
 
@@ -317,14 +398,29 @@
                 data.forEach(item => {
                     const row = document.createElement('tr');
                     row.className = 'bg-white border-b hover:bg-gray-50';
-                    const locationInStatus = item.lokasiMasuk ? '✓' : '✗';
-                    const locationOutStatus = item.masaKeluar ? (item.lokasiKeluar ? '✓' : '✗') : '';
+
+                    let statusCell, clockOutCell, locationCell;
+
+                    if (item.catatan) {
+                        // Absence record
+                        statusCell = `<td class="px-6 py-4 text-blue-600 font-semibold">${item.catatan}</td>`;
+                        clockOutCell = `<td class="px-6 py-4">-</td>`;
+                        locationCell = `<td class="px-6 py-4 text-center">-</td>`;
+                    } else {
+                        // Attendance record
+                        statusCell = `<td class="px-6 py-4 text-green-600 font-semibold">${item.masaMasuk || '-'}</td>`;
+                        clockOutCell = `<td class="px-6 py-4 text-red-600 font-semibold">${item.masaKeluar || '-'}</td>`;
+                        const locationInStatus = item.lokasiMasuk ? '✓' : '✗';
+                        const locationOutStatus = item.masaKeluar ? (item.lokasiKeluar ? '✓' : '✗') : '';
+                        locationCell = `<td class="px-6 py-4 font-bold ${item.lokasiMasuk ? 'text-green-500' : 'text-gray-400'}">${locationInStatus} <span class="${item.lokasiKeluar ? 'text-green-500' : 'text-gray-400'}">${locationOutStatus}</span></td>`;
+                    }
+
                     row.innerHTML = `
                         <td class="px-6 py-4 font-medium text-gray-900">${item.nama}</td>
                         <td class="px-6 py-4">${item.tarikh}</td>
-                        <td class="px-6 py-4 text-green-600 font-semibold">${item.masaMasuk || '-'}</td>
-                        <td class="px-6 py-4 text-red-600 font-semibold">${item.masaKeluar || '-'}</td>
-                        <td class="px-6 py-4 font-bold ${item.lokasiMasuk ? 'text-green-500' : 'text-gray-400'}">${locationInStatus} <span class="${item.lokasiKeluar ? 'text-green-500' : 'text-gray-400'}">${locationOutStatus}</span></td>
+                        ${statusCell}
+                        ${clockOutCell}
+                        ${locationCell}
                     `;
                     tableBody.appendChild(row);
                 });
@@ -347,25 +443,26 @@
                 }
                 const doc = new jsPDF();
                 doc.setFont('helvetica', 'bold');
-                doc.text("LAPORAN KEHADIRAN GURU", 105, 15, null, null, 'center');
+                doc.text("LAPORAN KEHADIRAN GURU & STAF", 105, 15, null, null, 'center');
                 doc.setFontSize(12);
                 doc.setFont('helvetica', 'normal');
-                doc.text("SK KAMPUNG JAWA, TAWAU", 105, 22, null, null, 'center');
+                doc.text("SK KG JAWA TAWAU", 105, 22, null, null, 'center');
                 doc.setFontSize(14);
                 doc.setFont('helvetica', 'bold');
                 doc.text(title, 105, 30, null, null, 'center');
 
-                const tableColumn = ["Bil.", "Nama Guru", "Tarikh", "Masa Masuk", "Masa Keluar", "Catatan"];
+                const tableColumn = ["Bil.", "Nama Guru dan Staf", "Tarikh", "Masa Masuk", "Masa Keluar", "Catatan"];
                 const tableRows = [];
                 
                 data.forEach((item, index) => {
+                    const catatan = item.catatan ? item.catatan : (item.lokasiMasuk ? 'Hadir' : 'Tiada Rekod');
                     const rowData = [
                         index + 1,
                         item.nama,
                         item.tarikh,
                         item.masaMasuk || '-',
                         item.masaKeluar || '-',
-                        item.lokasiMasuk ? 'Hadir (Lokasi Sah)' : 'Tidak Hadir'
+                        catatan
                     ];
                     tableRows.push(rowData);
                 });
@@ -390,12 +487,11 @@
             };
 
             generateWeeklyPdfBtn.addEventListener('click', () => {
-                const weekValue = weekPicker.value; // e.g., "2025-W42"
+                const weekValue = weekPicker.value;
                 if (!weekValue) return displayMessage("Sila pilih minggu.", "error");
-
                 const [year, week] = weekValue.split('-W').map(Number);
                 const firstDayOfYear = new Date(year, 0, 1);
-                const days = 1 + (week - 1) * 7 - (firstDayOfYear.getDay() || 7) + 1; // Adjust for week start
+                const days = 1 + (week - 1) * 7 - (firstDayOfYear.getDay() || 7) + 1;
                 const startDate = new Date(year, 0, days);
                 const endDate = new Date(startDate);
                 endDate.setDate(startDate.getDate() + 6);
@@ -411,12 +507,10 @@
             });
             
             generateMonthlyPdfBtn.addEventListener('click', () => {
-                const monthValue = monthPicker.value; // e.g., "2025-10"
+                const monthValue = monthPicker.value;
                 if (!monthValue) return displayMessage("Sila pilih bulan.", "error");
-                
                 const [year, month] = monthValue.split('-');
                 const filteredData = allAttendanceData.filter(item => item.tarikh.startsWith(monthValue));
-                
                 const monthName = new Date(year, month-1, 1).toLocaleString('ms-MY', { month: 'long' });
                 const title = `Laporan Bulanan (${monthName} ${year})`;
                 const filename = `Laporan_Bulanan_${year}_${month}.pdf`;
