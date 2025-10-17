@@ -118,7 +118,7 @@
                     </tr>
                 </thead>
                 <tbody id="attendance-table-body">
-                   <tr><td colspan="5" class="text-center p-6 text-gray-500">Memuatkan data...</td></tr>
+                   <tr><td colspan="5" class="text-center p-6 text-gray-500">Menyambung ke pangkalan data...</td></tr>
                 </tbody>
             </table>
         </div>
@@ -127,27 +127,40 @@
     <script type="module">
         // --- Firebase SDK Imports ---
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, addDoc, query, where, getDocs, updateDoc, doc, onSnapshot, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // --- Firebase Configuration and Initialization ---
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-attendance-app';
-        
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+          apiKey: "AIzaSyC_bRM_lONsLT56xyjnhs6EqQS6kEn8WBo",
+          authDomain: "sistem-kehadiran-guru-da-d7bce.firebaseapp.com",
+          projectId: "sistem-kehadiran-guru-da-d7bce",
+          storageBucket: "sistem-kehadiran-guru-da-d7bce.firebasestorage.app",
+          messagingSenderId: "602433543715",
+          appId: "1:602433543715:web:32b07dfa43505c26bc1b96",
+          measurementId: "G-9ZBZL7THCC"
+        };
+
+        // Initialize Firebase
         const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
         const db = getFirestore(app);
         const auth = getAuth(app);
 
         setLogLevel('debug');
         
         const messageBox = document.getElementById('message-box');
-        const displayMessage = (text, type = 'success') => {
-            messageBox.textContent = text;
+        const displayMessage = (text, type = 'success', duration = 5000) => {
+            messageBox.innerHTML = text; // Use innerHTML to allow for HTML tags like links
             messageBox.className = `p-3 mb-6 rounded-lg text-white font-medium text-center ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
             messageBox.classList.remove('hidden');
-            setTimeout(() => {
-                messageBox.classList.add('hidden');
-            }, 5000);
+            if (duration > 0) { // Only set timeout if duration is greater than 0
+                setTimeout(() => {
+                    messageBox.classList.add('hidden');
+                }, duration);
+            }
         };
 
         onAuthStateChanged(auth, (user) => {
@@ -155,22 +168,20 @@
                 console.log("User authenticated with UID:", user.uid);
                 initializeAppLogic();
             } else {
-                console.log("No user is signed in.");
+                // If no user, try to sign in anonymously. This is crucial for public access.
+                signInAnonymously(auth).catch((error) => {
+                    console.error("Anonymous sign-in failed:", error);
+                    if (error.code === 'auth/configuration-not-found') {
+                        // Display a persistent and more helpful error message with a direct link
+                        const authUrl = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/providers`;
+                        const errorMessage = `<b>TINDAKAN DIPERLUKAN:</b> Log masuk gagal. Sila pergi ke <a href="${authUrl}" target="_blank" class="underline">Tetapan Pengesahan Firebase</a> anda dan aktifkan 'Anonymous'. Kemudian, muat semula halaman ini.`;
+                        displayMessage(errorMessage, "error", 0); // duration 0 makes it persistent
+                    } else {
+                        displayMessage("Gagal menyambung ke pangkalan data.", "error");
+                    }
+                });
             }
         });
-
-        (async () => {
-            try {
-                if (typeof __initial_auth_token !== 'undefined') {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-            } catch (error) {
-                console.error("Authentication failed:", error);
-                displayMessage("Gagal menyambung ke pangkalan data.", "error");
-            }
-        })();
 
 
         function initializeAppLogic() {
@@ -179,7 +190,8 @@
 
             const SCHOOL_COORDINATES = { lat: 4.2595, lon: 117.9025 };
             const MAX_DISTANCE_KM = 0.15;
-            const attendanceCollectionPath = `artifacts/${appId}/public/data/kehadiran`;
+            // The collection path no longer needs appId as it's part of the global config.
+            const attendanceCollectionPath = `kehadiran`; 
             const attendanceCollection = collection(db, attendanceCollectionPath);
 
             const teacherNameSelect = document.getElementById('teacher-name');
@@ -229,7 +241,11 @@
 
                 // Set default week
                 const year = today.getFullYear();
-                const week = Math.ceil((((today - new Date(year, 0, 1)) / 86400000) + new Date(year, 0, 1).getDay() + 1) / 7);
+                const start = new Date(year, 0, 1);
+                const diff = (today - start) + ((start.getTimezoneOffset() - today.getTimezoneOffset()) * 60 * 1000);
+                const oneDay = 1000 * 60 * 60 * 24;
+                const day = Math.floor(diff / oneDay);
+                const week = Math.ceil((day + start.getDay() + 1) / 7);
                 weekPicker.value = `${year}-W${String(week).padStart(2, '0')}`;
                 
                 // Set default month
@@ -371,7 +387,7 @@
 
                 const [year, week] = weekValue.split('-W').map(Number);
                 const firstDayOfYear = new Date(year, 0, 1);
-                const days = 2 + (week - 1) * 7 - firstDayOfYear.getDay();
+                const days = 1 + (week - 1) * 7 - (firstDayOfYear.getDay() || 7) + 1; // Adjust for week start
                 const startDate = new Date(year, 0, days);
                 const endDate = new Date(startDate);
                 endDate.setDate(startDate.getDate() + 6);
